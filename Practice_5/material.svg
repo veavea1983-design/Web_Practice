@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="480" height="300" viewBox="0 0 480 300">
+
+    <defs>
+
+        <radialGradient id="metal" cx="30%" cy="25%" r="80%">
+            <stop offset="0%" stop-color="#fff5df"/>
+            <stop offset="20%" stop-color="#d9b48c"/>
+            <stop offset="48%" stop-color="#9b7955"/>
+            <stop offset="75%" stop-color="#594635"/>
+            <stop offset="100%" stop-color="#242126"/>
+        </radialGradient>
+
+        <radialGradient id="background">
+            <stop offset="0%" stop-color="#414650"/>
+            <stop offset="100%" stop-color="#171b21"/>
+        </radialGradient>
+
+        <filter id="shadow">
+            <feGaussianBlur stdDeviation="9"/>
+        </filter>
+
+    </defs>
+
+    <rect width="480" height="300" fill="url(#background)"/>
+
+    <ellipse cx="240" cy="260" rx="115" ry="15"
+             fill="#0b0d10" opacity="0.8"
+             filter="url(#shadow)"/>
+
+    <circle cx="240" cy="140" r="110"
+            fill="url(#metal)"
+            stroke="#ae906f"
+            stroke-width="1"/>
+
+    <ellipse cx="200" cy="85" rx="30" ry="18"
+             fill="#fff5e0"
+             opacity="0.15"
+             filter="url(#shadow)"/>
+
+</svg>
