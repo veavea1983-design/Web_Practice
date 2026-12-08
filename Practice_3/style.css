@@ -1,0 +1,402 @@
+/* Основные настройки страницы */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #14171c;
+    color: #d8dce2;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Заголовки */
+
+h1, h2, h3 {
+    font-family: "Montserrat", Arial, sans-serif;
+    color: #ffffff;
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 5px;
+}
+
+h2 {
+    font-size: 24px;
+    margin-top: 20px;
+    border-bottom: 1px solid #3b414a;
+    padding-bottom: 10px;
+}
+
+h3 {
+    font-size: 18px;
+}
+
+/* Закреплённая шапка */
+
+header {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    z-index: 100;
+    background-color: #1c2026;
+    border-bottom: 1px solid #343a43;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Логотип */
+
+.logo {
+    position: relative;
+    min-height: 40px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.logo img {
+    border-radius: 6px;
+}
+
+/* Навигационное меню */
+
+nav {
+    position: relative;
+    display: block;
+    width: auto;
+    min-height: 44px;
+    margin: 0;
+    padding: 6px 12px;
+    border: 1px solid #343a43;
+    border-radius: 6px;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+nav a {
+    display: inline-block;
+    color: #d8dce2;
+    text-decoration: none;
+    padding: 8px;
+    transition: color 0.2s;
+}
+
+nav a:visited {
+    color: #9cacc6;
+}
+
+nav a:hover {
+    color: #e5aa72;
+}
+
+nav a:active {
+    color: #ffffff;
+    background-color: #855c36;
+}
+
+/* Основное расположение блоков */
+
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 30px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 25px;
+}
+
+main {
+    min-width: 0;
+}
+
+main > section {
+    display: block;
+    background-color: #1c2026;
+    border: 1px solid #343a43;
+    border-radius: 8px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+h1 + p {
+    color: #e5aa72;
+    font-size: 18px;
+    margin-top: 0;
+}
+
+/* Карточки работ */
+
+.work-card {
+    position: relative;
+    display: block;
+    background-color: #252a32;
+    border: 1px solid #3b414a;
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+/* Более специфичный селектор */
+
+#works .featured {
+    border-color: #8d6a48;
+}
+
+.featured h3 {
+    padding-right: 110px;
+}
+
+.work-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+/* Абсолютное позиционирование */
+
+.work-badge {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: inline-block;
+    padding: 4px 10px;
+    background-color: #e5aa72;
+    color: #14171c;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: bold;
+    z-index: 2;
+}
+
+/* Цитаты */
+
+blockquote {
+    border-left: 3px solid #e5aa72;
+    padding: 10px 20px;
+    margin-left: 0;
+    background-color: #1c2026;
+    font-style: italic;
+}
+
+/* Списки */
+
+.process-list > li {
+    margin-bottom: 15px;
+}
+
+/* Структура проекта */
+
+pre {
+    background-color: #111419;
+    border: 1px solid #343a43;
+    border-radius: 6px;
+    padding: 20px;
+    color: #c1cbd9;
+    overflow-x: auto;
+}
+
+/* Карта изображения */
+
+.image-map {
+    overflow-x: auto;
+}
+
+.image-map img {
+    display: block;
+    border-radius: 6px;
+}
+
+/* Обтекание изображений текстом */
+
+.float-block {
+    display: flow-root;
+    background-color: #252a32;
+    border: 1px solid #3b414a;
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 20px;
+    color: #d8dce2;
+}
+
+/* Обтекание слева */
+
+.float-left {
+    float: left;
+    width: 200px;
+    max-width: 45%;
+    height: auto;
+    margin: 0 20px 10px 0;
+    border-radius: 6px;
+}
+
+/* Обтекание справа */
+
+.float-right {
+    float: right;
+    width: 260px;
+    max-width: 45%;
+    height: auto;
+    margin: 0 0 10px 20px;
+    border-radius: 6px;
+}
+
+/* Словарь терминов */
+
+dt {
+    color: #e5aa72;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+dt ~ dd {
+    color: #bfc6d0;
+    margin-bottom: 5px;
+}
+
+/* Боковая панель */
+
+aside {
+    background-color: #1c2026;
+    border: 1px solid #343a43;
+    border-radius: 8px;
+    padding: 20px;
+    align-self: start;
+}
+
+aside h2 {
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+aside li {
+    margin-bottom: 10px;
+}
+
+/* Ссылки */
+
+main a, aside a, footer a {
+    color: #e5aa72;
+}
+
+main a:hover, aside a:hover, footer a:hover {
+    color: #ffffff;
+}
+
+/* Подвал сайта */
+
+footer {
+    background-color: #1c2026;
+    text-align: center;
+    border-top: 1px solid #343a43;
+    padding: 30px;
+}
+
+footer h2 {
+    border: none;
+}
+
+address {
+    font-style: normal;
+}
+
+/* Фиксированная кнопка */
+
+.back-to-top {
+    position: fixed;
+    right: 25px;
+    bottom: 25px;
+    width: 48px;
+    height: 48px;
+    display: grid;
+    place-items: center;
+    background-color: #e5aa72;
+    color: #14171c;
+    border-radius: 8px;
+    font-size: 26px;
+    font-weight: bold;
+    text-decoration: none;
+    z-index: 200;
+}
+
+.back-to-top:hover {
+    background-color: #ffffff;
+}
+
+/* Отступ при переходе к разделам */
+
+section[id],
+#contacts {
+    scroll-margin-top: 150px;
+}
+
+/* Адаптация для небольших экранов */
+
+@media (max-width: 800px) {
+
+    header {
+        position: relative;
+    }
+
+    .container {
+        grid-template-columns: 1fr;
+        padding: 0 15px;
+    }
+
+    .header-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav ul {
+        gap: 10px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+
+    .float-left,
+    .float-right {
+        float: none;
+        display: block;
+        max-width: 100%;
+        margin: 0 auto 15px;
+    }
+
+    .featured h3 {
+        padding-right: 0;
+        margin-top: 35px;
+    }
+
+    section[id],
+    #contacts {
+        scroll-margin-top: 20px;
+    }
+}

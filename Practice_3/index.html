@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Портфолио 3D-художника | Pevon</title>
+
+    <link rel="icon" type="image/svg+xml" href="favicon.svg">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body id="top">
+
+    <!-- Шапка сайта -->
+    <header>
+        <div class="header-container">
+
+            <a class="logo" href="#top">
+                <img src="favicon.svg" width="40" height="40" alt="Логотип">
+                <span>PEVON</span>
+            </a>
+
+            <nav>
+                <ul>
+                    <li><a href="#about">Обо мне</a></li>
+                    <li><a href="#works">Работы</a></li>
+                    <li><a href="#process">Процесс работы</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+
+        </div>
+    </header>
+
+    <div class="container">
+
+        <main>
+
+            <!-- Информация об авторе -->
+            <section id="about">
+
+                <h1>Портфолио 3D-художника</h1>
+                <p class="subtitle">Environment Artist | 3D Artist</p>
+
+                <h2>Обо мне</h2>
+
+                <p>
+                    Меня зовут <b>Павел Волошин</b>.
+                    Я занимаюсь созданием
+                    <strong>трёхмерных моделей</strong>,
+                    текстурированием и визуализацией.
+                </p>
+
+                <p>
+                    Основное направление моей работы —
+                    <i>Environment Art</i> и создание
+                    <em>реалистичных игровых объектов</em>.
+                    <br>
+                    Особое внимание уделяю
+                    <u>детализации материалов</u>
+                    и освещению сцены.
+                </p>
+
+                <p>
+                    Для просмотра работ других художников использую
+                    <a href="https://www.artstation.com/" target="_blank">
+                        ArtStation
+                    </a>.
+                </p>
+
+            </section>
+
+            <!-- Работы -->
+            <section id="works">
+
+                <h2>Мои работы</h2>
+
+                <article class="work-card featured">
+
+                    <h3>Трёхмерная модель объекта</h3>
+
+                    <span class="work-badge">3D STUDY</span>
+
+                    <a href="https://www.artstation.com/" target="_blank">
+                        <img class="work-image"
+                             src="render.svg"
+                             width="480"
+                             height="300"
+                             alt="Демонстрационная трёхмерная модель">
+                    </a>
+
+                    <p>
+                        Демонстрация формы, геометрии
+                        и освещения трёхмерного объекта.
+                    </p>
+
+                    <p>
+                        При создании моделей учитывается масштаб.
+                        Например, площадь поверхности может составлять
+                        2 м<sup>2</sup>.
+                        Для создания эффектов жидкости используется
+                        формула H<sub>2</sub>O.
+                    </p>
+
+                </article>
+
+                <article class="work-card">
+
+                    <h3>Особенности 3D-графики</h3>
+
+                    <blockquote>
+                        Трёхмерная графика позволяет создавать
+                        цифровые объекты и окружение для игр,
+                        фильмов и визуализации.
+                    </blockquote>
+
+                    <p>
+                        Справочный материал:
+                        <cite>Blender Manual</cite>.
+                    </p>
+
+                </article>
+
+            </section>
+
+            <!-- Этапы работы -->
+            <section id="process">
+
+                <h2>Этапы создания модели</h2>
+
+                <ol class="process-list">
+                    <li>
+                        Подготовка
+                        <ul>
+                            <li>Поиск референсов</li>
+                            <li>Анализ формы объекта</li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        Моделирование
+                        <ul>
+                            <li>Создание геометрии</li>
+                            <li>Детализация модели</li>
+                        </ul>
+                    </li>
+
+                    <li>
+                        Текстурирование
+                        <ul>
+                            <li>Создание UV-развёртки</li>
+                            <li>Настройка материалов</li>
+                        </ul>
+                    </li>
+
+                    <li>Освещение и рендеринг</li>
+                </ol>
+
+                <h3>Структура рабочего проекта</h3>
+
+                <pre>
+3D_Project/
+    References/
+    Models/
+    Textures/
+    Renders/
+                </pre>
+
+                <h3>Схема рабочего процесса</h3>
+
+                <p>
+                    Нажмите на одну из фигур для перехода
+                    к соответствующему ресурсу.
+                </p>
+
+                <div class="image-map">
+
+                    <img src="pipeline.svg"
+                         width="600"
+                         height="220"
+                         alt="Этапы создания модели"
+                         usemap="#pipeline-map">
+
+                    <map name="pipeline-map">
+
+                        <area shape="circle"
+                              coords="100,100,65"
+                              href="https://www.blender.org/"
+                              target="_blank"
+                              alt="Моделирование">
+
+                        <area shape="rect"
+                              coords="230,35,370,165"
+                              href="https://www.adobe.com/products/substance3d-painter.html"
+                              target="_blank"
+                              alt="Текстурирование">
+
+                        <area shape="poly"
+                              coords="500,25,575,100,500,175,425,100"
+                              href="https://marmoset.co/"
+                              target="_blank"
+                              alt="Рендеринг">
+
+                    </map>
+
+                </div>
+
+            </section>
+
+            <!-- Особенности рабочего процесса -->
+            <section id="workflow">
+
+                <h2>Особенности рабочего процесса</h2>
+
+                <article class="float-block">
+
+                    <h3>Создание геометрии</h3>
+
+                    <img class="float-left"
+                         src="render.svg"
+                         width="200"
+                         alt="Пример геометрии модели">
+
+                    <p>
+                        Работа над трёхмерным объектом начинается
+                        с анализа референсов и построения основной формы.
+                        На этом этапе важно соблюдать пропорции объекта,
+                        учитывать его размеры и назначение.
+                    </p>
+
+                    <p>
+                        После создания базовой геометрии добавляются
+                        мелкие детали и подготавливается UV-развёртка
+                        для дальнейшего текстурирования.
+                    </p>
+
+                </article>
+
+                <article class="float-block">
+
+                    <h3>Подготовка материалов</h3>
+
+                    <img class="float-right"
+                         src="pipeline.svg"
+                         width="260"
+                         alt="Схема рабочего процесса">
+
+                    <p>
+                        При создании материалов учитываются свойства
+                        поверхности объекта, её цвет, шероховатость
+                        и способность отражать свет.
+                    </p>
+
+                    <p>
+                        На заключительном этапе настраивается освещение,
+                        выбирается положение камеры и выполняется
+                        рендеринг готовой трёхмерной сцены.
+                    </p>
+
+                </article>
+
+            </section>
+
+            <!-- Словарь -->
+            <section id="terms">
+
+                <h2>Словарь терминов</h2>
+
+                <dl>
+                    <dt>Моделирование</dt>
+                    <dd>Процесс создания трёхмерного объекта.</dd>
+                    <dd>Построение геометрии цифровой модели.</dd>
+
+                    <dt>Текстурирование</dt>
+                    <dd>Добавление цвета и свойств поверхности.</dd>
+                    <dd>Создание визуального оформления материала.</dd>
+
+                    <dt>UV-развёртка</dt>
+                    <dd>Представление поверхности 3D-модели на плоскости.</dd>
+
+                    <dt>Рендеринг</dt>
+                    <dd>Получение итогового изображения трёхмерной сцены.</dd>
+
+                    <dt>
+                        <abbr title="Physically Based Rendering">PBR</abbr>
+                    </dt>
+                    <dd>Метод визуализации материалов на основе физических свойств.</dd>
+                </dl>
+
+            </section>
+
+        </main>
+
+        <!-- Боковая панель -->
+        <aside>
+
+            <h2>Инструменты</h2>
+
+            <ol type="A" start="2">
+                <li>Blender</li>
+                <li>Substance 3D Painter</li>
+                <li>Marmoset Toolbag</li>
+                <li>Adobe Photoshop</li>
+            </ol>
+
+            <h2>Направления</h2>
+
+            <ul>
+                <li>3D-моделирование</li>
+                <li>Environment Art</li>
+                <li>Текстурирование</li>
+                <li>Визуализация</li>
+            </ul>
+
+            <h2>Полезные ресурсы</h2>
+
+            <ul>
+                <li>
+                    <a href="https://www.artstation.com/" target="_blank">
+                        ArtStation
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://www.blender.org/" target="_blank">
+                        Blender
+                    </a>
+                </li>
+
+                <li>
+                    <a href="https://marmoset.co/" target="_blank">
+                        Marmoset
+                    </a>
+                </li>
+            </ul>
+
+        </aside>
+
+    </div>
+
+    <!-- Подвал сайта -->
+    <footer>
+
+        <h2 id="contacts">Контакты</h2>
+
+        <address>
+
+            <p>Разработчик: Волошин Павел Романович</p>
+            <p>Группа: ИКБО-21-25</p>
+
+            <p>
+                Телефон:
+                <a href="tel:+70000000000">+7 (000) 000-00-00</a>
+            </p>
+
+            <p>
+                Электронная почта:
+                <a href="mailto:pevon@example.com">
+                    pevon@example.com
+                </a>
+            </p>
+
+        </address>
+
+        <p>2026 — Pevon Portfolio</p>
+
+        <a href="#top">Вернуться наверх</a>
+
+    </footer>
+
+    <!-- Кнопка возврата к началу страницы -->
+    <a class="back-to-top"
+       href="#top"
+       title="Вернуться наверх"
+       aria-label="Вернуться наверх">
+        ↑
+    </a>
+
+</body>
+</html>
