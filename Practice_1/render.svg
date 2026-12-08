@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="480" height="300" viewBox="0 0 480 300">
+
+    <rect width="480" height="300" fill="#252c35"/>
+
+    <ellipse cx="240" cy="238" rx="125" ry="25"
+             fill="#101418"/>
+
+    <polygon points="140,95 240,45 340,95 240,145"
+             fill="#c6cbd0" stroke="#262c33"/>
+
+    <polygon points="140,95 240,145 240,255 140,205"
+             fill="#87919c" stroke="#262c33"/>
+
+    <polygon points="240,145 340,95 340,205 240,255"
+             fill="#414b55" stroke="#262c33"/>
+
+    <text x="20" y="280" fill="#ffffff"
+          font-family="Arial" font-size="12">
+        PEVON / 3D MODEL STUDY
+    </text>
+
+</svg>

@@ -1,0 +1,276 @@
+/* Основные настройки страницы */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background-color: #14171c;
+    color: #d8dce2;
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.7;
+}
+
+/* Заголовки */
+
+h1, h2, h3 {
+    font-family: "Montserrat", Arial, sans-serif;
+    color: #ffffff;
+}
+
+h1 {
+    font-size: 36px;
+    margin-bottom: 5px;
+}
+
+h2 {
+    font-size: 24px;
+    margin-top: 20px;
+    border-bottom: 1px solid #3b414a;
+    padding-bottom: 10px;
+}
+
+h3 {
+    font-size: 18px;
+}
+
+/* Шапка сайта */
+
+header {
+    background-color: #1c2026;
+    border-bottom: 1px solid #343a43;
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Логотип */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.logo img {
+    border-radius: 6px;
+}
+
+/* Навигационное меню */
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+nav a {
+    color: #d8dce2;
+    text-decoration: none;
+    padding: 8px;
+    transition: color 0.2s;
+}
+
+/* Псевдоклассы ссылок */
+
+nav a:visited {
+    color: #9cacc6;
+}
+
+nav a:hover {
+    color: #e5aa72;
+}
+
+nav a:active {
+    color: #ffffff;
+    background-color: #855c36;
+}
+
+/* Расположение основных блоков */
+
+.container {
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 30px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 280px;
+    gap: 25px;
+}
+
+main {
+    min-width: 0;
+}
+
+/* Селектор дочернего элемента */
+
+main > section {
+    background-color: #1c2026;
+    border: 1px solid #343a43;
+    border-radius: 8px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+/* Селектор соседнего элемента */
+
+h1 + p {
+    color: #e5aa72;
+    font-size: 18px;
+    margin-top: 0;
+}
+
+/* Карточки работ */
+
+.work-card {
+    background-color: #252a32;
+    border: 1px solid #3b414a;
+    border-radius: 6px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.work-image {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+/* Цитаты */
+
+blockquote {
+    border-left: 3px solid #e5aa72;
+    padding: 10px 20px;
+    margin-left: 0;
+    background-color: #1c2026;
+    font-style: italic;
+}
+
+/* Списки */
+
+.process-list > li {
+    margin-bottom: 15px;
+}
+
+/* Предварительно отформатированный текст */
+
+pre {
+    background-color: #111419;
+    border: 1px solid #343a43;
+    border-radius: 6px;
+    padding: 20px;
+    color: #c1cbd9;
+    overflow-x: auto;
+}
+
+/* Карта изображения */
+
+.image-map {
+    overflow-x: auto;
+}
+
+.image-map img {
+    display: block;
+    border-radius: 6px;
+}
+
+/* Словарь терминов */
+
+dt {
+    color: #e5aa72;
+    font-weight: bold;
+    margin-top: 15px;
+}
+
+/* Селектор последующих соседних элементов */
+
+dt ~ dd {
+    color: #bfc6d0;
+    margin-bottom: 5px;
+}
+
+/* Боковая панель */
+
+aside {
+    background-color: #1c2026;
+    border: 1px solid #343a43;
+    border-radius: 8px;
+    padding: 20px;
+    align-self: start;
+}
+
+aside h2 {
+    font-size: 18px;
+    margin-top: 10px;
+}
+
+aside li {
+    margin-bottom: 10px;
+}
+
+/* Обычные ссылки */
+
+main a, aside a, footer a {
+    color: #e5aa72;
+}
+
+main a:hover, aside a:hover, footer a:hover {
+    color: #ffffff;
+}
+
+/* Подвал сайта */
+
+footer {
+    background-color: #1c2026;
+    text-align: center;
+    border-top: 1px solid #343a43;
+    padding: 30px;
+}
+
+footer h2 {
+    border: none;
+}
+
+address {
+    font-style: normal;
+}
+
+/* Отображение на небольших экранах */
+
+@media (max-width: 800px) {
+    .container {
+        grid-template-columns: 1fr;
+        padding: 0 15px;
+    }
+
+    .header-container {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav ul {
+        gap: 10px;
+    }
+
+    h1 {
+        font-size: 28px;
+    }
+}
