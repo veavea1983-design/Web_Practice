@@ -1,0 +1,491 @@
+/* Переменные */
+
+:root {
+    --background: #14171c;
+    --panel: #1c2026;
+    --card: #252a32;
+    --accent: #e5aa72;
+    --text: #d8dce2;
+    --border: #49515d;
+    --gap: 20px;
+    --padding: 25px;
+    --radius: 10px;
+    --speed: 0.4s;
+}
+
+/* Основное оформление */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0 auto;
+    max-width: 1600px;
+    min-height: 100vh;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) 270px;
+    grid-template-rows: auto auto 1fr auto;
+
+    grid-template-areas:
+        "header header"
+        "nav nav"
+        "main aside"
+        "footer footer";
+
+    gap: var(--gap);
+}
+
+h1, h2, h3 {
+    color: white;
+}
+
+h1 {
+    font-size: clamp(24px, 4vw, 36px);
+}
+
+h2 {
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    color: white;
+}
+
+/* Шапка сайта */
+
+header {
+    grid-area: header;
+
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: var(--gap);
+
+    padding: var(--padding);
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    display: grid;
+    grid-template-columns: 40px auto;
+    align-items: center;
+    justify-content: start;
+    gap: 12px;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.logo img {
+    width: 40px;
+    height: 40px;
+}
+
+/* Навигация */
+
+nav {
+    grid-area: nav;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 10px;
+
+    padding: 10px var(--padding);
+    background: var(--panel);
+}
+
+nav a {
+    padding: 10px;
+    text-align: center;
+    border-radius: var(--radius);
+    transition: background var(--speed),
+                transform var(--speed);
+}
+
+nav a:hover {
+    background: var(--card);
+    transform: translateY(-3px);
+}
+
+/* Основное содержимое */
+
+main {
+    grid-area: main;
+    min-width: 0;
+    padding-left: var(--gap);
+}
+
+section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: var(--padding);
+    margin-bottom: var(--gap);
+}
+
+/* Боковая панель */
+
+aside {
+    grid-area: aside;
+    align-self: start;
+    min-width: 0;
+    margin-right: var(--gap);
+    padding: var(--padding);
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+aside h2 {
+    font-size: 18px;
+}
+
+aside li {
+    margin-bottom: 10px;
+}
+
+/* Мозаичная галерея */
+
+.gallery-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 160px;
+
+    gap: var(--gap);
+}
+
+.gallery-item {
+    position: relative;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: transform var(--speed),
+                box-shadow var(--speed);
+}
+
+.gallery-item img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform var(--speed),
+                filter var(--speed);
+}
+
+.item-large {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+.item-wide {
+    grid-column: span 3;
+}
+
+.gallery-item figcaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.75);
+    color: white;
+    transform: translateY(100%);
+    transition: transform var(--speed);
+}
+
+.gallery-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px #0006;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.08);
+    filter: brightness(0.8);
+}
+
+.gallery-item:hover figcaption {
+    transform: translateY(0);
+}
+
+/* Форма */
+
+.contact-form {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--gap);
+}
+
+.form-field {
+    display: grid;
+    gap: 8px;
+    min-width: 0;
+}
+
+.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-field label {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.form-field input,
+.form-field textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    background: var(--background);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font: inherit;
+
+    transition: background var(--speed),
+                border-color var(--speed),
+                transform var(--speed),
+                box-shadow var(--speed);
+}
+
+.form-field input:hover,
+.form-field textarea:hover {
+    border-color: var(--accent);
+}
+
+.form-field input:focus,
+.form-field textarea:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: var(--card);
+    box-shadow: 0 0 12px #e5aa7240;
+    transform: translateY(-2px);
+}
+
+.form-field textarea {
+    resize: vertical;
+}
+
+.contact-form button {
+    justify-self: start;
+    max-width: 100%;
+    padding: 12px 20px;
+    background: var(--accent);
+    color: var(--background);
+    border: none;
+    border-radius: 6px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform var(--speed),
+                background var(--speed);
+}
+
+.contact-form button:hover {
+    transform: translateY(-3px);
+    background: white;
+}
+
+.contact-form button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+#form-result {
+    color: #a4d5ad;
+    margin: 0;
+}
+
+/* Подвал сайта */
+
+footer {
+    grid-area: footer;
+    padding: var(--padding);
+    background: var(--panel);
+    border-top: 1px solid var(--border);
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--gap);
+}
+
+.footer-column {
+    display: grid;
+    align-content: start;
+    gap: 10px;
+    min-width: 0;
+}
+
+.footer-column h3 {
+    position: relative;
+    margin-bottom: 15px;
+}
+
+.footer-column h3::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -7px;
+    width: 40px;
+    height: 2px;
+    background: var(--accent);
+    transition: width var(--speed);
+}
+
+.footer-column:hover h3::after {
+    width: 80px;
+}
+
+.footer-column a {
+    position: relative;
+    padding-left: 12px;
+    transition: transform var(--speed),
+                color var(--speed);
+}
+
+.footer-column a::before {
+    content: "›";
+    position: absolute;
+    left: 0;
+    color: var(--accent);
+}
+
+.footer-column a:hover {
+    transform: translateX(5px);
+    color: white;
+}
+
+.copyright {
+    margin-top: 30px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    text-align: center;
+}
+
+/* Планшеты */
+
+@media (max-width: 1000px) {
+
+    body {
+        grid-template-columns: minmax(0, 1fr);
+
+        grid-template-areas:
+            "header"
+            "nav"
+            "main"
+            "aside"
+            "footer";
+    }
+
+    main {
+        padding: 0 var(--gap);
+    }
+
+    aside {
+        margin: 0 var(--gap);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+/* Мобильные устройства */
+
+@media (max-width: 768px) {
+
+    :root {
+        --gap: 12px;
+        --padding: 15px;
+    }
+
+    header {
+        grid-template-columns: 1fr;
+    }
+
+    .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .item-large {
+        grid-column: span 2;
+        grid-row: span 2;
+    }
+
+    .item-wide {
+        grid-column: span 2;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 712px) {
+
+    .contact-form {
+        grid-template-columns: 1fr;
+    }
+
+    .contact-form button {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+
+    nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gallery-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 200px;
+    }
+
+    .item-large,
+    .item-wide {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+
+    .gallery-item figcaption {
+        transform: translateY(0);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
+    }
+}

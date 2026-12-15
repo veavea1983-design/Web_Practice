@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Портфолио 3D-художника | Pevon</title>
+
+    <link rel="icon" href="favicon.svg">
+    <link rel="stylesheet" href="js.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+
+        <a class="logo" href="index.html">
+            <img src="favicon.svg" alt="Логотип">
+            PEVON
+        </a>
+
+        <nav>
+            <a href="portfolio.html">Портфолио</a>
+            <a href="effects.html">Услуги</a>
+            <a href="grid.html">Галерея</a>
+            <a href="#account">Личный кабинет</a>
+            <a href="#contacts">Контакты</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section>
+
+            <h1>Портфолио 3D-художника</h1>
+
+            <p class="subtitle">
+                Environment Artist | 3D Artist
+            </p>
+
+            <p>
+                Меня зовут Павел Волошин.
+                Я занимаюсь созданием трёхмерных моделей,
+                текстурированием и визуализацией.
+            </p>
+
+        </section>
+
+        <!-- Регистрация и авторизация -->
+        <section id="account">
+
+            <h2>Панель управления</h2>
+
+            <p>
+                Регистрация и вход в демонстрационный
+                личный кабинет.
+            </p>
+
+            <div class="account-grid">
+
+                <article class="card">
+
+                    <h3>Регистрация</h3>
+
+                    <p>
+                        Создание нового аккаунта пользователя.
+                    </p>
+
+                    <button id="register-button" type="button">
+                        Зарегистрироваться
+                    </button>
+
+                </article>
+
+                <article class="card">
+
+                    <h3>Вход администратора</h3>
+
+                    <p>
+                        Вход в панель управления портфолио.
+                    </p>
+
+                    <button id="login-button" type="button">
+                        Войти
+                    </button>
+
+                </article>
+
+            </div>
+
+            <p id="account-result" role="status">
+                Вы не авторизованы.
+            </p>
+
+        </section>
+
+        <!-- Кнопка Нравится -->
+        <section id="works">
+
+            <h2>Моя работа</h2>
+
+            <article class="work-card">
+
+                <img src="render.svg"
+                     alt="Трёхмерная модель">
+
+                <h3>Трёхмерная модель объекта</h3>
+
+                <p>
+                    Демонстрация геометрии, формы
+                    и освещения модели.
+                </p>
+
+                <button id="like-button"
+                        class="like-button"
+                        type="button"
+                        aria-pressed="false">
+
+                    <span id="like-icon">♡</span>
+                    Нравится
+                    <span id="like-count">0</span>
+
+                </button>
+
+            </article>
+
+        </section>
+
+        <!-- Рисование курсором -->
+        <section id="drawing">
+
+            <h2>Интерактивное рисование</h2>
+
+            <p>
+                Включите режим рисования и перемещайте
+                курсор внутри рабочей области.
+            </p>
+
+            <div class="drawing-buttons">
+
+                <button id="draw-button" type="button">
+                    Начать рисование
+                </button>
+
+                <button id="clear-button" type="button">
+                    Очистить
+                </button>
+
+            </div>
+
+            <p id="drawing-status">
+                Рисование выключено.
+            </p>
+
+            <div id="drawing-area">
+                <span>Рабочая область</span>
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer id="contacts">
+
+        <h2>Контакты</h2>
+
+        <p>Волошин Павел Романович</p>
+        <p>ИКБО-21-25</p>
+
+        <a href="portfolio.html">
+            Вернуться к портфолио
+        </a>
+
+        <p>2026 — Pevon Portfolio</p>
+
+    </footer>
+
+</body>
+</html>

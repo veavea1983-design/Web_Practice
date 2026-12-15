@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,230 +8,178 @@
     <title>Портфолио 3D-художника | Pevon</title>
 
     <link rel="icon" href="favicon.svg">
-    <link rel="stylesheet" href="effects.css">
+    <link rel="stylesheet" href="arrays.css">
+
+    <script src="arrays.js" defer></script>
 </head>
 
 <body>
 
     <header>
-        <a class="logo" href="portfolio.html">
+
+        <a class="logo" href="index.html">
             <img src="favicon.svg" alt="Логотип">
             PEVON
         </a>
 
         <nav>
             <a href="portfolio.html">Портфолио</a>
-            <a href="#services">Услуги</a>
-            <a href="#registration">Регистрация</a>
-            <a href="#contacts">Контакты</a>
+            <a href="effects.html">Услуги</a>
+            <a href="grid.html">Галерея</a>
+            <a href="account.html">Личный кабинет</a>
+            <a href="objects.html">Регистрация</a>
+            <a href="#cart">Корзина</a>
         </nav>
+
     </header>
 
     <main>
 
-        <h1>Портфолио 3D-художника</h1>
-        <p class="subtitle">Environment Artist | 3D Artist</p>
+        <section>
 
-        <!-- Стеклянные карточки -->
-        <section id="services">
+            <h1>Портфолио 3D-художника</h1>
 
-            <h2>Услуги студии</h2>
+            <p class="subtitle">
+                Environment Artist | 3D Artist
+            </p>
 
-            <div class="glass-cards">
+            <p>
+                Выберите необходимые услуги для создания
+                вашего трёхмерного проекта.
+            </p>
 
-                <article class="glass-card" style="--i: 1">
-                    <div class="glass-content">
-                        <h3>Моделирование</h3>
-                        <p>Создание трёхмерных объектов и игровой геометрии.</p>
-                        <a href="#registration">Подробнее</a>
-                    </div>
-                </article>
+        </section>
 
-                <article class="glass-card" style="--i: 2">
-                    <div class="glass-content">
-                        <h3>Текстурирование</h3>
-                        <p>Разработка материалов и реалистичных поверхностей.</p>
-                        <a href="#registration">Подробнее</a>
-                    </div>
-                </article>
+        <!-- Каталог услуг -->
+        <section id="catalog">
 
-                <article class="glass-card" style="--i: 3">
-                    <div class="glass-content">
-                        <h3>Визуализация</h3>
-                        <p>Освещение, настройка камеры и рендеринг.</p>
-                        <a href="#registration">Подробнее</a>
-                    </div>
-                </article>
+            <h2>Каталог услуг</h2>
 
+            <div class="catalog-controls">
+
+                <div class="filter-field">
+
+                    <label for="min-price">
+                        Цена от, ₽
+                    </label>
+
+                    <input type="number"
+                           id="min-price"
+                           min="0"
+                           value="0">
+
+                </div>
+
+                <div class="filter-field">
+
+                    <label for="max-price">
+                        Цена до, ₽
+                    </label>
+
+                    <input type="number"
+                           id="max-price"
+                           min="0"
+                           value="20000">
+
+                </div>
+
+                <button id="filter-button" type="button">
+                    Применить фильтр
+                </button>
+
+                <button id="reset-filter"
+                        class="secondary-button"
+                        type="button">
+                    Сбросить
+                </button>
+
+                <div class="filter-field">
+
+                    <label for="sort-order">
+                        Сортировка
+                    </label>
+
+                    <select id="sort-order">
+
+                        <option value="default">
+                            По умолчанию
+                        </option>
+
+                        <option value="asc">
+                            По возрастанию цены
+                        </option>
+
+                        <option value="desc">
+                            По убыванию цены
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <p id="catalog-result" role="status"></p>
+
+            <div id="product-list"
+                 class="product-list">
             </div>
 
         </section>
 
-        <!-- Форма регистрации -->
-        <section id="registration">
+        <!-- Корзина -->
+        <section id="cart">
 
-            <h2>Регистрация</h2>
+            <h2>
+                Корзина услуг
+                (<span id="cart-count">0</span>)
+            </h2>
 
-            <div class="glass-scene">
+            <p>
+                Здесь можно изменять количество услуг,
+                заменять и удалять позиции.
+            </p>
 
-                <span class="square" style="--i: 1"></span>
-                <span class="square" style="--i: 2"></span>
-                <span class="square" style="--i: 3"></span>
-                <span class="square" style="--i: 4"></span>
-                <span class="square" style="--i: 5"></span>
+            <div id="cart-list"></div>
 
-                <form class="glass-form">
+            <div class="cart-summary">
 
-                    <h3>Создание аккаунта</h3>
+                <div>
 
-                    <label for="username">Имя пользователя</label>
-                    <input type="text"
-                           id="username"
-                           placeholder="Ваше имя"
-                           required>
+                    <p>Итоговая стоимость</p>
 
-                    <label for="email">Электронная почта</label>
-                    <input type="email"
-                           id="email"
-                           placeholder="example@mail.ru"
-                           required>
+                    <div class="total-price">
+                        <span id="cart-total">0</span> ₽
+                    </div>
 
-                    <label for="password">Тестовый пароль</label>
-                    <input type="password"
-                           id="password"
-                           placeholder="Введите пароль"
-                           minlength="4"
-                           required>
+                </div>
 
-                    <button type="submit">
-                        Зарегистрироваться
-                    </button>
-
-                    <p id="form-result"></p>
-
-                </form>
+                <button id="clear-cart"
+                        class="danger-button"
+                        type="button">
+                    Очистить корзину
+                </button>
 
             </div>
 
-        </section>
-
-        <!-- Карточки с размытием -->
-        <section id="process">
-
-            <h2>Этапы производства</h2>
-
-            <div class="filter-cards">
-
-                <article class="filter-card">
-                    <img src="wireframe.svg" alt="Геометрия">
-                    <h3>Геометрия</h3>
-                    <p>Создание формы и полигональной сетки.</p>
-                </article>
-
-                <article class="filter-card">
-                    <img src="material.svg" alt="Материалы">
-                    <h3>Материалы</h3>
-                    <p>Настройка текстур и свойств поверхности.</p>
-                </article>
-
-                <article class="filter-card">
-                    <img src="render.svg" alt="Рендеринг">
-                    <h3>Рендеринг</h3>
-                    <p>Получение итогового изображения.</p>
-                </article>
-
-            </div>
-
-        </section>
-
-        <!-- Карточки со световыми лучами -->
-        <section id="advantages">
-
-            <h2>Преимущества</h2>
-
-            <div class="light-cards">
-
-                <article class="light-card">
-                    <div class="light-content">
-                        <span>01</span>
-                        <h3>Качество</h3>
-                        <p>Внимание к деталям каждой модели.</p>
-                    </div>
-                </article>
-
-                <article class="light-card">
-                    <div class="light-content">
-                        <span>02</span>
-                        <h3>Оптимизация</h3>
-                        <p>Подготовка моделей для игровых движков.</p>
-                    </div>
-                </article>
-
-                <article class="light-card">
-                    <div class="light-content">
-                        <span>03</span>
-                        <h3>Реалистичность</h3>
-                        <p>Проработка материалов и освещения.</p>
-                    </div>
-                </article>
-
-            </div>
+            <p id="cart-result" role="status"></p>
 
         </section>
 
     </main>
 
-    <!-- Социальные сети -->
-    <footer id="contacts">
+    <footer>
 
-        <h2>Социальные сети</h2>
+        <p>Волошин Павел Романович</p>
+        <p>ИКБО-21-25</p>
 
-        <div class="social-links">
+        <a href="portfolio.html">
+            Вернуться к портфолио
+        </a>
 
-            <a class="social youtube"
-               href="https://www.youtube.com/"
-               target="_blank" rel="noopener">
-                <span>YouTube</span>
-            </a>
-
-            <a class="social artstation"
-               href="https://www.artstation.com/"
-               target="_blank" rel="noopener">
-                <span>ArtStation</span>
-            </a>
-
-            <a class="social telegram"
-               href="https://telegram.org/"
-               target="_blank" rel="noopener">
-                <span>Telegram</span>
-            </a>
-
-        </div>
-
-        <p>Волошин Павел Романович | ИКБО-21-25</p>
         <p>2026 — Pevon Portfolio</p>
 
-        <a href="portfolio.html">Вернуться к портфолио</a>
-
     </footer>
-
-    <script>
-        document.querySelectorAll('.square').forEach(square => {
-            const x = Math.round(Math.random() * 100 - 50);
-            const y = Math.round(Math.random() * 100 - 50);
-
-            square.style.setProperty('--x', x + 'px');
-            square.style.setProperty('--y', y + 'px');
-        });
-
-        document.querySelector('.glass-form')
-            .addEventListener('submit', function(event) {
-                event.preventDefault();
-
-                document.getElementById('form-result').textContent =
-                    'Регистрация успешно пройдена в демонстрационном режиме.';
-            });
-    </script>
 
 </body>
 </html>

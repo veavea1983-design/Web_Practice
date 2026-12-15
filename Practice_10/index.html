@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,171 +8,253 @@
     <title>Портфолио 3D-художника | Pevon</title>
 
     <link rel="icon" href="favicon.svg">
-    <link rel="stylesheet" href="effects.css">
+    <link rel="stylesheet" href="objects.css">
+
+    <script src="objects.js" defer></script>
 </head>
 
 <body>
 
     <header>
-        <a class="logo" href="portfolio.html">
+
+        <a class="logo" href="index.html">
             <img src="favicon.svg" alt="Логотип">
             PEVON
         </a>
 
         <nav>
             <a href="portfolio.html">Портфолио</a>
-            <a href="#services">Услуги</a>
+            <a href="effects.html">Услуги</a>
+            <a href="grid.html">Галерея</a>
+            <a href="account.html">Личный кабинет</a>
+            <a href="#calculator">Стоимость</a>
             <a href="#registration">Регистрация</a>
-            <a href="#contacts">Контакты</a>
         </nav>
+
     </header>
 
     <main>
 
-        <h1>Портфолио 3D-художника</h1>
-        <p class="subtitle">Environment Artist | 3D Artist</p>
+        <section>
 
-        <!-- Стеклянные карточки -->
-        <section id="services">
+            <h1>Портфолио 3D-художника</h1>
 
-            <h2>Услуги студии</h2>
+            <p class="subtitle">
+                Environment Artist | 3D Artist
+            </p>
 
-            <div class="glass-cards">
-
-                <article class="glass-card" style="--i: 1">
-                    <div class="glass-content">
-                        <h3>Моделирование</h3>
-                        <p>Создание трёхмерных объектов и игровой геометрии.</p>
-                        <a href="#registration">Подробнее</a>
-                    </div>
-                </article>
-
-                <article class="glass-card" style="--i: 2">
-                    <div class="glass-content">
-                        <h3>Текстурирование</h3>
-                        <p>Разработка материалов и реалистичных поверхностей.</p>
-                        <a href="#registration">Подробнее</a>
-                    </div>
-                </article>
-
-                <article class="glass-card" style="--i: 3">
-                    <div class="glass-content">
-                        <h3>Визуализация</h3>
-                        <p>Освещение, настройка камеры и рендеринг.</p>
-                        <a href="#registration">Подробнее</a>
-                    </div>
-                </article>
-
-            </div>
+            <p>
+                Меня зовут Павел Волошин.
+                Я занимаюсь созданием трёхмерных моделей,
+                текстурированием и визуализацией.
+            </p>
 
         </section>
 
-        <!-- Форма регистрации -->
+        <!-- Регистрация и капча -->
         <section id="registration">
 
-            <h2>Регистрация</h2>
+            <h2>Регистрация пользователя</h2>
 
-            <div class="glass-scene">
+            <form id="registration-form"
+                  class="registration-form">
 
-                <span class="square" style="--i: 1"></span>
-                <span class="square" style="--i: 2"></span>
-                <span class="square" style="--i: 3"></span>
-                <span class="square" style="--i: 4"></span>
-                <span class="square" style="--i: 5"></span>
+                <label for="username">Имя пользователя</label>
 
-                <form class="glass-form">
+                <input type="text"
+                       id="username"
+                       placeholder="Введите имя"
+                       required>
 
-                    <h3>Создание аккаунта</h3>
+                <label for="email">Электронная почта</label>
 
-                    <label for="username">Имя пользователя</label>
+                <input type="email"
+                       id="email"
+                       placeholder="example@mail.ru"
+                       required>
+
+                <label for="password">Тестовый пароль</label>
+
+                <input type="password"
+                       id="password"
+                       placeholder="Введите пароль"
+                       minlength="4"
+                       required>
+
+                <div class="captcha-block">
+
+                    <h3>Проверка пользователя</h3>
+
+                    <p id="captcha-instruction">
+                        Введите символы с изображения.
+                    </p>
+
+                    <div class="captcha-code"
+                         id="captcha-code"></div>
+
+                    <label for="captcha-input">
+                        Ответ
+                    </label>
+
                     <input type="text"
-                           id="username"
-                           placeholder="Ваше имя"
-                           required>
+                           id="captcha-input"
+                           placeholder="Введите ответ"
+                           autocomplete="off">
 
-                    <label for="email">Электронная почта</label>
-                    <input type="email"
-                           id="email"
-                           placeholder="example@mail.ru"
-                           required>
+                    <div class="button-group">
 
-                    <label for="password">Тестовый пароль</label>
-                    <input type="password"
-                           id="password"
-                           placeholder="Введите пароль"
-                           minlength="4"
-                           required>
+                        <button type="button"
+                                id="check-captcha">
+                            Проверить
+                        </button>
 
-                    <button type="submit">
-                        Зарегистрироваться
+                        <button type="button"
+                                id="refresh-captcha"
+                                class="secondary-button">
+                            Обновить капчу
+                        </button>
+
+                    </div>
+
+                    <p id="captcha-result"
+                       role="status"></p>
+
+                </div>
+
+                <button type="submit"
+                        id="submit-button"
+                        disabled>
+                    Зарегистрироваться
+                </button>
+
+                <p id="registration-result"
+                   role="status"></p>
+
+            </form>
+
+        </section>
+
+        <!-- Калькулятор стоимости -->
+        <section id="calculator">
+
+            <h2>Расчёт стоимости заказа</h2>
+
+            <p>
+                Добавляйте стоимость необходимых услуг,
+                чтобы рассчитать общую сумму проекта.
+            </p>
+
+            <div class="calculator-card">
+
+                <p>Итоговая стоимость</p>
+
+                <div class="total-price">
+                    <span id="total-price">0</span> ₽
+                </div>
+
+                <div class="button-group">
+
+                    <button id="add-price"
+                            type="button">
+                        Добавить стоимость
                     </button>
 
-                    <p id="form-result"></p>
+                    <button id="reset-price"
+                            type="button"
+                            class="secondary-button">
+                        Сбросить
+                    </button>
 
-                </form>
-
-            </div>
-
-        </section>
-
-        <!-- Карточки с размытием -->
-        <section id="process">
-
-            <h2>Этапы производства</h2>
-
-            <div class="filter-cards">
-
-                <article class="filter-card">
-                    <img src="wireframe.svg" alt="Геометрия">
-                    <h3>Геометрия</h3>
-                    <p>Создание формы и полигональной сетки.</p>
-                </article>
-
-                <article class="filter-card">
-                    <img src="material.svg" alt="Материалы">
-                    <h3>Материалы</h3>
-                    <p>Настройка текстур и свойств поверхности.</p>
-                </article>
-
-                <article class="filter-card">
-                    <img src="render.svg" alt="Рендеринг">
-                    <h3>Рендеринг</h3>
-                    <p>Получение итогового изображения.</p>
-                </article>
+                </div>
 
             </div>
 
         </section>
 
-        <!-- Карточки со световыми лучами -->
-        <section id="advantages">
+        <!-- Карточки услуг -->
+        <section id="services">
 
-            <h2>Преимущества</h2>
+            <h2>Услуги</h2>
 
-            <div class="light-cards">
+            <p>
+                Краткое описание основных направлений работы.
+            </p>
 
-                <article class="light-card">
-                    <div class="light-content">
-                        <span>01</span>
-                        <h3>Качество</h3>
-                        <p>Внимание к деталям каждой модели.</p>
+            <div class="services-grid">
+
+                <article class="service-card">
+
+                    <img src="wireframe.svg"
+                         alt="Моделирование">
+
+                    <div class="service-content">
+
+                        <h3>Моделирование</h3>
+
+                        <p class="description">
+                            Создание трёхмерных моделей,
+                            проработка геометрии, оптимизация
+                            полигональной сетки и подготовка
+                            объектов для игровых движков.
+                        </p>
+
+                        <button class="details-button"
+                                type="button">
+                            Подробнее
+                        </button>
+
                     </div>
+
                 </article>
 
-                <article class="light-card">
-                    <div class="light-content">
-                        <span>02</span>
-                        <h3>Оптимизация</h3>
-                        <p>Подготовка моделей для игровых движков.</p>
+                <article class="service-card">
+
+                    <img src="material.svg"
+                         alt="Текстурирование">
+
+                    <div class="service-content">
+
+                        <h3>Текстурирование</h3>
+
+                        <p class="description">
+                            Создание реалистичных материалов,
+                            разработка UV-развёрток,
+                            настройка шероховатости,
+                            цвета и других свойств поверхности.
+                        </p>
+
+                        <button class="details-button"
+                                type="button">
+                            Подробнее
+                        </button>
+
                     </div>
+
                 </article>
 
-                <article class="light-card">
-                    <div class="light-content">
-                        <span>03</span>
-                        <h3>Реалистичность</h3>
-                        <p>Проработка материалов и освещения.</p>
+                <article class="service-card">
+
+                    <img src="render.svg"
+                         alt="Визуализация">
+
+                    <div class="service-content">
+
+                        <h3>Визуализация</h3>
+
+                        <p class="description">
+                            Настройка освещения и камеры,
+                            создание композиции,
+                            подготовка итоговых изображений
+                            и демонстрационных видеороликов.
+                        </p>
+
+                        <button class="details-button"
+                                type="button">
+                            Подробнее
+                        </button>
+
                     </div>
+
                 </article>
 
             </div>
@@ -180,57 +263,18 @@
 
     </main>
 
-    <!-- Социальные сети -->
-    <footer id="contacts">
+    <footer>
 
-        <h2>Социальные сети</h2>
+        <p>Волошин Павел Романович</p>
+        <p>ИКБО-21-25</p>
 
-        <div class="social-links">
+        <a href="portfolio.html">
+            Вернуться к портфолио
+        </a>
 
-            <a class="social youtube"
-               href="https://www.youtube.com/"
-               target="_blank" rel="noopener">
-                <span>YouTube</span>
-            </a>
-
-            <a class="social artstation"
-               href="https://www.artstation.com/"
-               target="_blank" rel="noopener">
-                <span>ArtStation</span>
-            </a>
-
-            <a class="social telegram"
-               href="https://telegram.org/"
-               target="_blank" rel="noopener">
-                <span>Telegram</span>
-            </a>
-
-        </div>
-
-        <p>Волошин Павел Романович | ИКБО-21-25</p>
         <p>2026 — Pevon Portfolio</p>
 
-        <a href="portfolio.html">Вернуться к портфолио</a>
-
     </footer>
-
-    <script>
-        document.querySelectorAll('.square').forEach(square => {
-            const x = Math.round(Math.random() * 100 - 50);
-            const y = Math.round(Math.random() * 100 - 50);
-
-            square.style.setProperty('--x', x + 'px');
-            square.style.setProperty('--y', y + 'px');
-        });
-
-        document.querySelector('.glass-form')
-            .addEventListener('submit', function(event) {
-                event.preventDefault();
-
-                document.getElementById('form-result').textContent =
-                    'Регистрация успешно пройдена в демонстрационном режиме.';
-            });
-    </script>
 
 </body>
 </html>

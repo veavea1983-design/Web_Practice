@@ -1,0 +1,296 @@
+:root {
+    --background: #14171c;
+    --panel: #1c2026;
+    --card: #252a32;
+    --accent: #e5aa72;
+    --text: #d8dce2;
+    --border: #49515d;
+    --radius: 10px;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+h1, h2, h3 {
+    color: white;
+}
+
+h1 {
+    font-size: clamp(24px, 4vw, 36px);
+}
+
+h2 {
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    color: white;
+}
+
+/* Шапка сайта */
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 5%;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.logo img {
+    width: 40px;
+    height: 40px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Основное содержимое */
+
+main {
+    width: calc(100% - 40px);
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.subtitle {
+    color: var(--accent);
+}
+
+/* Кнопки */
+
+button {
+    padding: 12px 20px;
+    max-width: 100%;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    background: var(--accent);
+    color: var(--background);
+    font: inherit;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.3s,
+                color 0.3s,
+                transform 0.3s;
+}
+
+button:hover {
+    background: white;
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+button:focus-visible {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+
+/* Панель управления */
+
+.account-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+}
+
+.card button {
+    margin-top: auto;
+}
+
+#account-result {
+    color: #a4d5ad;
+    font-weight: bold;
+}
+
+/* Карточка работы */
+
+.work-card {
+    max-width: 600px;
+    padding: 20px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.work-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: 6px;
+}
+
+/* Кнопка Нравится */
+
+.like-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--panel);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+.like-button:hover {
+    background: #343a43;
+}
+
+.like-button.liked {
+    background: #c83d59;
+    color: white;
+    border-color: #c83d59;
+}
+
+#like-icon {
+    font-size: 24px;
+}
+
+/* Рисование */
+
+.drawing-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+#draw-button.active {
+    background: #a4d5ad;
+    border-color: #a4d5ad;
+}
+
+#clear-button {
+    background: transparent;
+    color: var(--accent);
+}
+
+#drawing-area {
+    position: relative;
+    min-height: 350px;
+    overflow: hidden;
+    background: var(--background);
+    border: 1px dashed var(--border);
+    border-radius: var(--radius);
+    touch-action: none;
+}
+
+#drawing-area > span {
+    display: block;
+    padding: 15px;
+    color: #929ba8;
+    pointer-events: none;
+}
+
+#drawing-area.active {
+    cursor: crosshair;
+}
+
+.draw-dot {
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background: var(--accent);
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+}
+
+/* Подвал сайта */
+
+footer {
+    padding: 30px 20px;
+    background: var(--panel);
+    text-align: center;
+    border-top: 1px solid var(--border);
+}
+
+/* Адаптивность */
+
+@media (max-width: 768px) {
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    main {
+        width: calc(100% - 24px);
+    }
+
+    section {
+        padding: 15px;
+    }
+
+    .account-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .drawing-buttons {
+        flex-direction: column;
+    }
+
+    #drawing-area {
+        min-height: 280px;
+    }
+
+    nav {
+        gap: 12px;
+    }
+}

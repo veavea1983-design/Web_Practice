@@ -1,0 +1,215 @@
+@import url("js.css");
+
+/* Форма регистрации */
+
+.registration-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 550px;
+    padding: 25px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.registration-form label {
+    color: var(--accent);
+    font-weight: bold;
+}
+
+.registration-form input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    color: var(--text);
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font: inherit;
+    transition: border-color 0.3s,
+                background 0.3s;
+}
+
+.registration-form input:focus {
+    outline: none;
+    border-color: var(--accent);
+    background: #303640;
+}
+
+/* Капча */
+
+.captcha-block {
+    padding: 20px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    margin: 10px 0;
+}
+
+.captcha-code {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 85px;
+    margin: 15px 0;
+    padding: 10px;
+
+    background: repeating-linear-gradient(
+        -35deg,
+        #252a32,
+        #252a32 10px,
+        #343a43 10px,
+        #343a43 12px
+    );
+
+    color: var(--accent);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+
+    font-family: monospace;
+    font-size: clamp(22px, 5vw, 36px);
+    font-weight: bold;
+    font-style: italic;
+    letter-spacing: 5px;
+
+    user-select: none;
+}
+
+.captcha-block input {
+    margin: 8px 0 15px;
+}
+
+.button-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.secondary-button {
+    background: transparent;
+    color: var(--accent);
+}
+
+.secondary-button:hover {
+    background: var(--card);
+    color: white;
+}
+
+button:disabled {
+    background: #49515d;
+    border-color: #49515d;
+    color: #aab4c2;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Сообщения */
+
+.success {
+    color: #a4d5ad;
+    font-weight: bold;
+}
+
+.error {
+    color: #ff8585;
+    font-weight: bold;
+}
+
+/* Калькулятор */
+
+.calculator-card {
+    max-width: 550px;
+    padding: 25px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.total-price {
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: bold;
+    color: var(--accent);
+    margin: 15px 0 25px;
+}
+
+/* Карточки услуг */
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.service-card {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    transition: transform 0.3s,
+                border-color 0.3s,
+                box-shadow 0.3s;
+}
+
+.service-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+    box-shadow: 0 8px 20px #0005;
+}
+
+.service-card img {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+    background: var(--background);
+}
+
+.service-content {
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    padding: 20px;
+}
+
+.description {
+    margin-bottom: 20px;
+}
+
+.details-button {
+    margin-top: auto;
+}
+
+/* Адаптивность */
+
+@media (max-width: 900px) {
+
+    .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+
+    .services-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .registration-form,
+    .calculator-card,
+    .captcha-block {
+        padding: 15px;
+    }
+
+    .button-group {
+        flex-direction: column;
+    }
+
+    .button-group button {
+        width: 100%;
+    }
+}

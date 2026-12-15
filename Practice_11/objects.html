@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Портфолио 3D-художника | Pevon</title>
+
+    <link rel="icon" href="favicon.svg">
+    <link rel="stylesheet" href="objects.css">
+
+    <script src="objects.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+
+        <a class="logo" href="index.html">
+            <img src="favicon.svg" alt="Логотип">
+            PEVON
+        </a>
+
+        <nav>
+            <a href="portfolio.html">Портфолио</a>
+            <a href="effects.html">Услуги</a>
+            <a href="grid.html">Галерея</a>
+            <a href="account.html">Личный кабинет</a>
+            <a href="#calculator">Стоимость</a>
+            <a href="#registration">Регистрация</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section>
+
+            <h1>Портфолио 3D-художника</h1>
+
+            <p class="subtitle">
+                Environment Artist | 3D Artist
+            </p>
+
+            <p>
+                Меня зовут Павел Волошин.
+                Я занимаюсь созданием трёхмерных моделей,
+                текстурированием и визуализацией.
+            </p>
+
+        </section>
+
+        <!-- Регистрация и капча -->
+        <section id="registration">
+
+            <h2>Регистрация пользователя</h2>
+
+            <form id="registration-form"
+                  class="registration-form">
+
+                <label for="username">Имя пользователя</label>
+
+                <input type="text"
+                       id="username"
+                       placeholder="Введите имя"
+                       required>
+
+                <label for="email">Электронная почта</label>
+
+                <input type="email"
+                       id="email"
+                       placeholder="example@mail.ru"
+                       required>
+
+                <label for="password">Тестовый пароль</label>
+
+                <input type="password"
+                       id="password"
+                       placeholder="Введите пароль"
+                       minlength="4"
+                       required>
+
+                <div class="captcha-block">
+
+                    <h3>Проверка пользователя</h3>
+
+                    <p id="captcha-instruction">
+                        Введите символы с изображения.
+                    </p>
+
+                    <div class="captcha-code"
+                         id="captcha-code"></div>
+
+                    <label for="captcha-input">
+                        Ответ
+                    </label>
+
+                    <input type="text"
+                           id="captcha-input"
+                           placeholder="Введите ответ"
+                           autocomplete="off">
+
+                    <div class="button-group">
+
+                        <button type="button"
+                                id="check-captcha">
+                            Проверить
+                        </button>
+
+                        <button type="button"
+                                id="refresh-captcha"
+                                class="secondary-button">
+                            Обновить капчу
+                        </button>
+
+                    </div>
+
+                    <p id="captcha-result"
+                       role="status"></p>
+
+                </div>
+
+                <button type="submit"
+                        id="submit-button"
+                        disabled>
+                    Зарегистрироваться
+                </button>
+
+                <p id="registration-result"
+                   role="status"></p>
+
+            </form>
+
+        </section>
+
+        <!-- Калькулятор стоимости -->
+        <section id="calculator">
+
+            <h2>Расчёт стоимости заказа</h2>
+
+            <p>
+                Добавляйте стоимость необходимых услуг,
+                чтобы рассчитать общую сумму проекта.
+            </p>
+
+            <div class="calculator-card">
+
+                <p>Итоговая стоимость</p>
+
+                <div class="total-price">
+                    <span id="total-price">0</span> ₽
+                </div>
+
+                <div class="button-group">
+
+                    <button id="add-price"
+                            type="button">
+                        Добавить стоимость
+                    </button>
+
+                    <button id="reset-price"
+                            type="button"
+                            class="secondary-button">
+                        Сбросить
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Карточки услуг -->
+        <section id="services">
+
+            <h2>Услуги</h2>
+
+            <p>
+                Краткое описание основных направлений работы.
+            </p>
+
+            <div class="services-grid">
+
+                <article class="service-card">
+
+                    <img src="wireframe.svg"
+                         alt="Моделирование">
+
+                    <div class="service-content">
+
+                        <h3>Моделирование</h3>
+
+                        <p class="description">
+                            Создание трёхмерных моделей,
+                            проработка геометрии, оптимизация
+                            полигональной сетки и подготовка
+                            объектов для игровых движков.
+                        </p>
+
+                        <button class="details-button"
+                                type="button">
+                            Подробнее
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <article class="service-card">
+
+                    <img src="material.svg"
+                         alt="Текстурирование">
+
+                    <div class="service-content">
+
+                        <h3>Текстурирование</h3>
+
+                        <p class="description">
+                            Создание реалистичных материалов,
+                            разработка UV-развёрток,
+                            настройка шероховатости,
+                            цвета и других свойств поверхности.
+                        </p>
+
+                        <button class="details-button"
+                                type="button">
+                            Подробнее
+                        </button>
+
+                    </div>
+
+                </article>
+
+                <article class="service-card">
+
+                    <img src="render.svg"
+                         alt="Визуализация">
+
+                    <div class="service-content">
+
+                        <h3>Визуализация</h3>
+
+                        <p class="description">
+                            Настройка освещения и камеры,
+                            создание композиции,
+                            подготовка итоговых изображений
+                            и демонстрационных видеороликов.
+                        </p>
+
+                        <button class="details-button"
+                                type="button">
+                            Подробнее
+                        </button>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>Волошин Павел Романович</p>
+        <p>ИКБО-21-25</p>
+
+        <a href="portfolio.html">
+            Вернуться к портфолио
+        </a>
+
+        <p>2026 — Pevon Portfolio</p>
+
+    </footer>
+
+</body>
+</html>

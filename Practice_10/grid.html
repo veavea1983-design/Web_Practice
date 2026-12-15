@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Портфолио 3D-художника | Pevon</title>
+
+    <link rel="icon" href="favicon.svg">
+    <link rel="stylesheet" href="grid.css">
+</head>
+
+<body id="top">
+
+    <header>
+        <a class="logo" href="#top">
+            <img src="favicon.svg" alt="Логотип">
+            PEVON
+        </a>
+
+        <p>Environment Artist | 3D Artist</p>
+    </header>
+
+    <nav>
+        <a href="portfolio.html">Портфолио</a>
+        <a href="effects.html">Услуги</a>
+        <a href="#gallery">Галерея</a>
+        <a href="#contact">Заявка</a>
+        <a href="#footer">Контакты</a>
+    </nav>
+
+    <main>
+
+        <section class="intro">
+            <h1>Портфолио 3D-художника</h1>
+
+            <p>
+                Меня зовут Павел Волошин.
+                Я занимаюсь созданием трёхмерных моделей,
+                текстурированием и визуализацией.
+            </p>
+        </section>
+
+        <!-- Мозаичная галерея -->
+        <section id="gallery">
+
+            <h2>Галерея работ</h2>
+
+            <div class="gallery-grid">
+
+                <figure class="gallery-item item-large">
+                    <img src="render.svg" alt="Рендер модели">
+                    <figcaption>Рендер трёхмерной модели</figcaption>
+                </figure>
+
+                <figure class="gallery-item">
+                    <img src="wireframe.svg" alt="Полигональная сетка">
+                    <figcaption>Полигональная сетка</figcaption>
+                </figure>
+
+                <figure class="gallery-item">
+                    <img src="material.svg" alt="Материал">
+                    <figcaption>Визуализация материала</figcaption>
+                </figure>
+
+                <figure class="gallery-item item-wide">
+                    <img src="pipeline.svg" alt="Рабочий процесс">
+                    <figcaption>Этапы создания модели</figcaption>
+                </figure>
+
+            </div>
+
+        </section>
+
+        <!-- Форма обратной связи -->
+        <section id="contact">
+
+            <h2>Оставить заявку</h2>
+
+            <form class="contact-form" id="contact-form">
+
+                <div class="form-field">
+                    <label for="name">Имя</label>
+
+                    <input type="text"
+                           id="name"
+                           name="name"
+                           placeholder="Ваше имя"
+                           required>
+                </div>
+
+                <div class="form-field">
+                    <label for="surname">Фамилия</label>
+
+                    <input type="text"
+                           id="surname"
+                           name="surname"
+                           placeholder="Ваша фамилия"
+                           required>
+                </div>
+
+                <div class="form-field">
+                    <label for="email">Электронная почта</label>
+
+                    <input type="email"
+                           id="email"
+                           name="email"
+                           placeholder="example@mail.ru"
+                           required>
+                </div>
+
+                <div class="form-field">
+                    <label for="phone">Телефон</label>
+
+                    <input type="tel"
+                           id="phone"
+                           name="phone"
+                           pattern="[0-9+ ()-]{10,20}"
+                           placeholder="+7 900 000 00 00"
+                           required>
+                </div>
+
+                <div class="form-field full-width">
+                    <label for="message">Описание проекта</label>
+
+                    <textarea id="message"
+                              name="message"
+                              rows="5"
+                              placeholder="Расскажите о вашем проекте"
+                              required></textarea>
+                </div>
+
+                <button type="submit">
+                    Отправить заявку
+                </button>
+
+                <p id="form-result"
+                   class="full-width"
+                   role="status"></p>
+
+            </form>
+
+        </section>
+
+    </main>
+
+    <!-- Боковая панель -->
+    <aside>
+
+        <h2>Инструменты</h2>
+
+        <ul>
+            <li>Blender</li>
+            <li>Substance 3D Painter</li>
+            <li>Marmoset Toolbag</li>
+            <li>Adobe Photoshop</li>
+        </ul>
+
+        <h2>Направления</h2>
+
+        <ul>
+            <li>Моделирование</li>
+            <li>Текстурирование</li>
+            <li>Визуализация</li>
+            <li>Environment Art</li>
+        </ul>
+
+        <h2>Материалы</h2>
+
+        <a href="portfolio.html#video">
+            Демонстрационное видео
+        </a>
+
+    </aside>
+
+    <!-- Подвал сайта -->
+    <footer id="footer">
+
+        <div class="footer-grid">
+
+            <div class="footer-column">
+
+                <h3>Обо мне</h3>
+
+                <p>
+                    Создание трёхмерных объектов,
+                    материалов и игрового окружения.
+                </p>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Навигация</h3>
+
+                <a href="portfolio.html">Портфолио</a>
+                <a href="#gallery">Галерея</a>
+                <a href="#contact">Оставить заявку</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Услуги</h3>
+
+                <a href="effects.html#services">Моделирование</a>
+                <a href="effects.html#services">Текстурирование</a>
+                <a href="effects.html#services">Визуализация</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h3>Социальные сети</h3>
+
+                <a href="https://www.artstation.com/"
+                   target="_blank" rel="noopener">ArtStation</a>
+
+                <a href="https://www.youtube.com/"
+                   target="_blank" rel="noopener">YouTube</a>
+
+                <a href="https://telegram.org/"
+                   target="_blank" rel="noopener">Telegram</a>
+
+            </div>
+
+        </div>
+
+        <div class="copyright">
+            Волошин Павел Романович | ИКБО-21-25
+            <br>
+            2026 — Pevon Portfolio
+        </div>
+
+    </footer>
+
+    <script>
+        document.getElementById('contact-form')
+            .addEventListener('submit', function(event) {
+                event.preventDefault();
+
+                document.getElementById('form-result').textContent =
+                    'Заявка успешно заполнена. Данные не отправляются на сервер.';
+            });
+    </script>
+
+</body>
+</html>

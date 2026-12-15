@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Портфолио 3D-художника | Pevon</title>
+
+    <link rel="icon" href="favicon.svg">
+    <link rel="stylesheet" href="arrays.css">
+
+    <script src="arrays.js" defer></script>
+</head>
+
+<body>
+
+    <header>
+
+        <a class="logo" href="index.html">
+            <img src="favicon.svg" alt="Логотип">
+            PEVON
+        </a>
+
+        <nav>
+            <a href="portfolio.html">Портфолио</a>
+            <a href="effects.html">Услуги</a>
+            <a href="grid.html">Галерея</a>
+            <a href="account.html">Личный кабинет</a>
+            <a href="objects.html">Регистрация</a>
+            <a href="#cart">Корзина</a>
+        </nav>
+
+    </header>
+
+    <main>
+
+        <section>
+
+            <h1>Портфолио 3D-художника</h1>
+
+            <p class="subtitle">
+                Environment Artist | 3D Artist
+            </p>
+
+            <p>
+                Выберите необходимые услуги для создания
+                вашего трёхмерного проекта.
+            </p>
+
+        </section>
+
+        <!-- Каталог услуг -->
+        <section id="catalog">
+
+            <h2>Каталог услуг</h2>
+
+            <div class="catalog-controls">
+
+                <div class="filter-field">
+
+                    <label for="min-price">
+                        Цена от, ₽
+                    </label>
+
+                    <input type="number"
+                           id="min-price"
+                           min="0"
+                           value="0">
+
+                </div>
+
+                <div class="filter-field">
+
+                    <label for="max-price">
+                        Цена до, ₽
+                    </label>
+
+                    <input type="number"
+                           id="max-price"
+                           min="0"
+                           value="20000">
+
+                </div>
+
+                <button id="filter-button" type="button">
+                    Применить фильтр
+                </button>
+
+                <button id="reset-filter"
+                        class="secondary-button"
+                        type="button">
+                    Сбросить
+                </button>
+
+                <div class="filter-field">
+
+                    <label for="sort-order">
+                        Сортировка
+                    </label>
+
+                    <select id="sort-order">
+
+                        <option value="default">
+                            По умолчанию
+                        </option>
+
+                        <option value="asc">
+                            По возрастанию цены
+                        </option>
+
+                        <option value="desc">
+                            По убыванию цены
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+            <p id="catalog-result" role="status"></p>
+
+            <div id="product-list"
+                 class="product-list">
+            </div>
+
+        </section>
+
+        <!-- Корзина -->
+        <section id="cart">
+
+            <h2>
+                Корзина услуг
+                (<span id="cart-count">0</span>)
+            </h2>
+
+            <p>
+                Здесь можно изменять количество услуг,
+                заменять и удалять позиции.
+            </p>
+
+            <div id="cart-list"></div>
+
+            <div class="cart-summary">
+
+                <div>
+
+                    <p>Итоговая стоимость</p>
+
+                    <div class="total-price">
+                        <span id="cart-total">0</span> ₽
+                    </div>
+
+                </div>
+
+                <button id="clear-cart"
+                        class="danger-button"
+                        type="button">
+                    Очистить корзину
+                </button>
+
+            </div>
+
+            <p id="cart-result" role="status"></p>
+
+        </section>
+
+    </main>
+
+    <footer>
+
+        <p>Волошин Павел Романович</p>
+        <p>ИКБО-21-25</p>
+
+        <a href="portfolio.html">
+            Вернуться к портфолио
+        </a>
+
+        <p>2026 — Pevon Portfolio</p>
+
+    </footer>
+
+</body>
+</html>

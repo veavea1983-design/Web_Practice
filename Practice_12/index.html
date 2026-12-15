@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ru">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,171 +8,182 @@
     <title>Портфолио 3D-художника | Pevon</title>
 
     <link rel="icon" href="favicon.svg">
-    <link rel="stylesheet" href="effects.css">
+    <link rel="stylesheet" href="dom.css">
+
+    <script src="dom.js" defer></script>
 </head>
 
 <body>
 
     <header>
-        <a class="logo" href="portfolio.html">
+
+        <a class="logo" href="index.html">
             <img src="favicon.svg" alt="Логотип">
             PEVON
         </a>
 
         <nav>
             <a href="portfolio.html">Портфолио</a>
-            <a href="#services">Услуги</a>
-            <a href="#registration">Регистрация</a>
-            <a href="#contacts">Контакты</a>
+            <a href="effects.html">Услуги</a>
+            <a href="grid.html">Галерея</a>
+            <a href="account.html">Личный кабинет</a>
+            <a href="objects.html">Регистрация</a>
+            <a href="cart.html">Корзина</a>
+            <a href="#tasks">Задачи</a>
         </nav>
+
     </header>
 
     <main>
 
-        <h1>Портфолио 3D-художника</h1>
-        <p class="subtitle">Environment Artist | 3D Artist</p>
+        <section>
 
-        <!-- Стеклянные карточки -->
-        <section id="services">
+            <div class="intro-heading">
 
-            <h2>Услуги студии</h2>
+                <div>
 
-            <div class="glass-cards">
+                    <h1>Портфолио 3D-художника</h1>
 
-                <article class="glass-card" style="--i: 1">
-                    <div class="glass-content">
-                        <h3>Моделирование</h3>
-                        <p>Создание трёхмерных объектов и игровой геометрии.</p>
-                        <a href="#registration">Подробнее</a>
-                    </div>
-                </article>
+                    <p class="subtitle">
+                        Environment Artist | 3D Artist
+                    </p>
 
-                <article class="glass-card" style="--i: 2">
-                    <div class="glass-content">
-                        <h3>Текстурирование</h3>
-                        <p>Разработка материалов и реалистичных поверхностей.</p>
-                        <a href="#registration">Подробнее</a>
-                    </div>
-                </article>
+                </div>
 
-                <article class="glass-card" style="--i: 3">
-                    <div class="glass-content">
-                        <h3>Визуализация</h3>
-                        <p>Освещение, настройка камеры и рендеринг.</p>
-                        <a href="#registration">Подробнее</a>
-                    </div>
-                </article>
+                <!-- Уведомления -->
+                <div class="notifications">
 
-            </div>
+                    <button id="notification-button"
+                            class="notification-button"
+                            type="button"
+                            aria-label="Уведомления"
+                            aria-expanded="false"
+                            aria-controls="notification-panel">
 
-        </section>
+                        <svg viewBox="0 0 24 24"
+                             width="26"
+                             height="26"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8"
+                             aria-hidden="true">
 
-        <!-- Форма регистрации -->
-        <section id="registration">
+                            <path d="M18 8a6 6 0 0 0-12 0
+                                     c0 7-3 7-3 9h18
+                                     c0-2-3-2-3-9"/>
 
-            <h2>Регистрация</h2>
+                            <path d="M10 21h4"/>
 
-            <div class="glass-scene">
+                        </svg>
 
-                <span class="square" style="--i: 1"></span>
-                <span class="square" style="--i: 2"></span>
-                <span class="square" style="--i: 3"></span>
-                <span class="square" style="--i: 4"></span>
-                <span class="square" style="--i: 5"></span>
+                        <span id="notification-count">
+                            0
+                        </span>
 
-                <form class="glass-form">
-
-                    <h3>Создание аккаунта</h3>
-
-                    <label for="username">Имя пользователя</label>
-                    <input type="text"
-                           id="username"
-                           placeholder="Ваше имя"
-                           required>
-
-                    <label for="email">Электронная почта</label>
-                    <input type="email"
-                           id="email"
-                           placeholder="example@mail.ru"
-                           required>
-
-                    <label for="password">Тестовый пароль</label>
-                    <input type="password"
-                           id="password"
-                           placeholder="Введите пароль"
-                           minlength="4"
-                           required>
-
-                    <button type="submit">
-                        Зарегистрироваться
                     </button>
 
-                    <p id="form-result"></p>
+                    <div class="notification-panel"
+                         id="notification-panel">
 
-                </form>
+                        <h3>Уведомления</h3>
+
+                        <ul id="notification-list">
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <p>
+                Меня зовут Павел Волошин.
+                Я занимаюсь созданием трёхмерных моделей,
+                текстурированием и визуализацией.
+            </p>
+
+            <p id="timer-status" role="status">
+                Новые уведомления поступают каждые 3 секунды.
+            </p>
+
+        </section>
+
+        <!-- Динамическое создание списка -->
+        <section id="tasks">
+
+            <h2>Список задач проекта</h2>
+
+            <p>
+                Создайте список задач для будущего
+                трёхмерного проекта.
+            </p>
+
+            <div class="button-group">
+
+                <button id="create-list" type="button">
+                    Добавить задачи
+                </button>
+
+                <button id="clear-list"
+                        class="secondary-button"
+                        type="button">
+                    Очистить список
+                </button>
+
+            </div>
+
+            <div id="task-container">
+
+                <p id="empty-tasks">
+                    Список задач пока пуст.
+                </p>
 
             </div>
 
         </section>
 
-        <!-- Карточки с размытием -->
-        <section id="process">
+        <!-- Временное уведомление -->
+        <section id="messages">
 
-            <h2>Этапы производства</h2>
+            <h2>Временные уведомления</h2>
 
-            <div class="filter-cards">
+            <p>
+                Нажмите кнопку для появления сообщения,
+                которое автоматически исчезнет через
+                1,5 секунды.
+            </p>
 
-                <article class="filter-card">
-                    <img src="wireframe.svg" alt="Геометрия">
-                    <h3>Геометрия</h3>
-                    <p>Создание формы и полигональной сетки.</p>
-                </article>
-
-                <article class="filter-card">
-                    <img src="material.svg" alt="Материалы">
-                    <h3>Материалы</h3>
-                    <p>Настройка текстур и свойств поверхности.</p>
-                </article>
-
-                <article class="filter-card">
-                    <img src="render.svg" alt="Рендеринг">
-                    <h3>Рендеринг</h3>
-                    <p>Получение итогового изображения.</p>
-                </article>
-
-            </div>
+            <button id="show-message" type="button">
+                Показать уведомление
+            </button>
 
         </section>
 
-        <!-- Карточки со световыми лучами -->
-        <section id="advantages">
+        <!-- Переход к предыдущим разделам -->
+        <section>
 
-            <h2>Преимущества</h2>
+            <h2>Работа над проектом</h2>
 
-            <div class="light-cards">
+            <div class="project-links">
 
-                <article class="light-card">
-                    <div class="light-content">
-                        <span>01</span>
-                        <h3>Качество</h3>
-                        <p>Внимание к деталям каждой модели.</p>
-                    </div>
+                <article class="card">
+                    <h3>Галерея</h3>
+                    <p>Примеры моделей и материалов.</p>
+                    <a href="grid.html">Открыть галерею →</a>
                 </article>
 
-                <article class="light-card">
-                    <div class="light-content">
-                        <span>02</span>
-                        <h3>Оптимизация</h3>
-                        <p>Подготовка моделей для игровых движков.</p>
-                    </div>
+                <article class="card">
+                    <h3>Стоимость</h3>
+                    <p>Расчёт стоимости проекта.</p>
+                    <a href="objects.html#calculator">
+                        Открыть калькулятор →
+                    </a>
                 </article>
 
-                <article class="light-card">
-                    <div class="light-content">
-                        <span>03</span>
-                        <h3>Реалистичность</h3>
-                        <p>Проработка материалов и освещения.</p>
-                    </div>
+                <article class="card">
+                    <h3>Корзина</h3>
+                    <p>Выбор необходимых услуг.</p>
+                    <a href="cart.html">Открыть корзину →</a>
                 </article>
 
             </div>
@@ -180,57 +192,18 @@
 
     </main>
 
-    <!-- Социальные сети -->
-    <footer id="contacts">
+    <footer>
 
-        <h2>Социальные сети</h2>
+        <p>Волошин Павел Романович</p>
+        <p>ИКБО-21-25</p>
 
-        <div class="social-links">
+        <a href="portfolio.html">
+            Вернуться к портфолио
+        </a>
 
-            <a class="social youtube"
-               href="https://www.youtube.com/"
-               target="_blank" rel="noopener">
-                <span>YouTube</span>
-            </a>
-
-            <a class="social artstation"
-               href="https://www.artstation.com/"
-               target="_blank" rel="noopener">
-                <span>ArtStation</span>
-            </a>
-
-            <a class="social telegram"
-               href="https://telegram.org/"
-               target="_blank" rel="noopener">
-                <span>Telegram</span>
-            </a>
-
-        </div>
-
-        <p>Волошин Павел Романович | ИКБО-21-25</p>
         <p>2026 — Pevon Portfolio</p>
 
-        <a href="portfolio.html">Вернуться к портфолио</a>
-
     </footer>
-
-    <script>
-        document.querySelectorAll('.square').forEach(square => {
-            const x = Math.round(Math.random() * 100 - 50);
-            const y = Math.round(Math.random() * 100 - 50);
-
-            square.style.setProperty('--x', x + 'px');
-            square.style.setProperty('--y', y + 'px');
-        });
-
-        document.querySelector('.glass-form')
-            .addEventListener('submit', function(event) {
-                event.preventDefault();
-
-                document.getElementById('form-result').textContent =
-                    'Регистрация успешно пройдена в демонстрационном режиме.';
-            });
-    </script>
 
 </body>
 </html>
