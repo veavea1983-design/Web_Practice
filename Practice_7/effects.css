@@ -1,0 +1,600 @@
+/* Переменные */
+
+:root {
+    --background: #14171c;
+    --panel: #1c2026;
+    --card: #252a32;
+    --accent: #e5aa72;
+    --text: #d8dce2;
+    --border: #49515d;
+    --gap: 20px;
+    --radius: 10px;
+    --speed: 0.4s;
+}
+
+/* Основное оформление */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+h1, h2, h3 {
+    color: white;
+}
+
+h1 {
+    font-size: clamp(24px, 4vw, 36px);
+}
+
+h2 {
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 12px;
+}
+
+a {
+    color: var(--accent);
+    text-decoration: none;
+}
+
+a:hover {
+    color: white;
+}
+
+img {
+    max-width: 100%;
+}
+
+button, a {
+    cursor: pointer;
+}
+
+.subtitle {
+    color: var(--accent);
+}
+
+/* Шапка сайта */
+
+header {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: var(--gap);
+    padding: 20px 5%;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 24px;
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.logo img {
+    width: 40px;
+    height: 40px;
+}
+
+nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap);
+}
+
+main {
+    width: calc(100% - 40px);
+    max-width: 1200px;
+    margin: 30px auto;
+}
+
+section {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 25px;
+    margin-bottom: 30px;
+}
+
+/* Стеклянные карточки */
+
+.glass-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap);
+    padding: 30px 0;
+}
+
+.glass-card {
+    position: relative;
+    isolation: isolate;
+    flex: 1 1 240px;
+    min-width: 0;
+    min-height: 260px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.glass-card:nth-child(1) {
+    --gradient: linear-gradient(135deg, #a43c36, #ffae42);
+}
+
+.glass-card:nth-child(2) {
+    --gradient: linear-gradient(135deg, #9b307b, #456dd9);
+}
+
+.glass-card:nth-child(3) {
+    --gradient: linear-gradient(135deg, #16b6b9, #62c93d);
+}
+
+.glass-card::before,
+.glass-card::after {
+    content: "";
+    position: absolute;
+    top: 5%;
+    left: 25%;
+    width: 50%;
+    height: 90%;
+    border-radius: var(--radius);
+    background: var(--gradient);
+    transform: skewX(15deg);
+    transition: transform var(--speed);
+    z-index: -1;
+}
+
+.glass-card::after {
+    filter: blur(25px);
+    opacity: 0.7;
+}
+
+.glass-card:hover::before,
+.glass-card:hover::after {
+    transform: skewX(0deg) scale(1.05);
+}
+
+.glass-content {
+    position: relative;
+    width: 100%;
+    padding: 20px;
+    border-radius: var(--radius);
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 8px 25px #0005;
+}
+
+.glass-content a {
+    display: inline-block;
+    padding: 6px 12px;
+    background: white;
+    color: var(--background);
+    border-radius: 5px;
+}
+
+.glass-content::before,
+.glass-content::after {
+    content: "";
+    position: absolute;
+    width: 45px;
+    height: 45px;
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(8px);
+    pointer-events: none;
+    opacity: 0;
+}
+
+.glass-content::before {
+    top: -25px;
+    left: 10px;
+}
+
+.glass-content::after {
+    bottom: -25px;
+    right: 10px;
+}
+
+.glass-card:hover .glass-content::before,
+.glass-card:hover .glass-content::after {
+    opacity: 1;
+    animation: floating 3s ease-in-out infinite alternate;
+    animation-delay: calc(var(--i) * -0.5s);
+}
+
+@keyframes floating {
+    from {
+        transform: translateY(-10px);
+    }
+
+    to {
+        transform: translateY(15px);
+    }
+}
+
+/* Стеклянная форма */
+
+.glass-scene {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 500px;
+    padding: 30px 0;
+    overflow: hidden;
+    border-radius: var(--radius);
+    background: radial-gradient(
+        ellipse at center,
+        #57453b,
+        var(--background) 75%
+    );
+}
+
+.glass-form {
+    position: relative;
+    width: calc(100% - 40px);
+    max-width: 400px;
+    padding: 25px;
+    border-radius: var(--radius);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 10px 30px #0005;
+}
+
+.glass-form::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 15%;
+    width: 70%;
+    height: 2px;
+    background: var(--accent);
+}
+
+.glass-form label {
+    display: block;
+    margin: 10px 0 5px;
+}
+
+.glass-form input {
+    width: 100%;
+    min-width: 0;
+    padding: 12px;
+    color: white;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    outline: none;
+    transition: var(--speed);
+}
+
+.glass-form input:focus {
+    border-color: var(--accent);
+    background: rgba(255, 255, 255, 0.2);
+}
+
+.glass-form button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 12px;
+    background: var(--accent);
+    color: var(--background);
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: transform var(--speed);
+}
+
+.glass-form button:hover {
+    transform: scale(1.03);
+}
+
+#form-result {
+    color: #a4d5ad;
+}
+
+/* Анимированные квадраты */
+
+.square {
+    position: absolute;
+    width: calc(20px + var(--i) * 12px);
+    aspect-ratio: 1;
+    background: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 8px;
+    backdrop-filter: blur(5px);
+    animation: square-motion
+               calc(3s + var(--i) * 0.8s)
+               ease-in-out infinite alternate;
+    animation-delay: calc(var(--i) * -0.7s);
+    pointer-events: none;
+}
+
+.square:nth-child(1) {
+    top: 12%;
+    left: 18%;
+}
+
+.square:nth-child(2) {
+    top: 15%;
+    right: 15%;
+}
+
+.square:nth-child(3) {
+    bottom: 12%;
+    left: 12%;
+}
+
+.square:nth-child(4) {
+    bottom: 15%;
+    right: 12%;
+}
+
+.square:nth-child(5) {
+    top: 40%;
+    left: 45%;
+}
+
+@keyframes square-motion {
+    from {
+        transform: translate(0, 0) rotate(0deg);
+    }
+
+    to {
+        transform: translate(var(--x), var(--y))
+                   rotate(20deg);
+    }
+}
+
+/* Карточки с размытием */
+
+.filter-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap);
+}
+
+.filter-card {
+    flex: 1 1 220px;
+    min-width: 0;
+    padding: 20px;
+    text-align: center;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: filter var(--speed),
+                transform var(--speed);
+}
+
+.filter-card img {
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    object-fit: contain;
+    border-radius: 6px;
+}
+
+.filter-cards:has(.filter-card:hover)
+.filter-card:not(:hover) {
+    filter: blur(4px) brightness(0.6);
+    transform: scale(0.95);
+}
+
+.filter-card:hover {
+    filter: blur(0) brightness(1.15);
+    transform: scale(1.04);
+}
+
+/* Карточки со световыми лучами */
+
+.light-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--gap);
+}
+
+.light-card {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex: 1 1 220px;
+    min-width: 0;
+    overflow: hidden;
+    padding: 2px;
+    background: var(--border);
+    border-radius: var(--radius);
+    transition: transform var(--speed),
+                filter var(--speed);
+}
+
+.light-card::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 200%;
+    aspect-ratio: 1;
+    background: conic-gradient(
+        transparent 0deg,
+        var(--accent) 45deg,
+        transparent 90deg,
+        transparent 180deg,
+        #ffffff 225deg,
+        transparent 270deg
+    );
+    transform: translate(-50%, -50%);
+    opacity: 0;
+    z-index: -1;
+    transition: opacity var(--speed);
+}
+
+.light-content {
+    position: relative;
+    width: 100%;
+    padding: 25px;
+    text-align: center;
+    background: var(--card);
+    border-radius: calc(var(--radius) - 2px);
+}
+
+.light-content span {
+    font-size: 36px;
+    font-weight: bold;
+    color: var(--accent);
+}
+
+.light-card:hover {
+    transform: translateY(-5px);
+    filter: brightness(1.2);
+}
+
+.light-card:hover::before {
+    opacity: 1;
+    animation: light-rotation 2s linear infinite;
+}
+
+.light-cards:has(.light-card:hover)
+.light-card:not(:hover) {
+    filter: brightness(0.55);
+}
+
+@keyframes light-rotation {
+    from {
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    to {
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+/* Социальные сети */
+
+footer {
+    padding: 30px 20px;
+    background: var(--panel);
+    text-align: center;
+}
+
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--gap);
+    margin: 25px 0;
+}
+
+.social {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 120px;
+    height: 55px;
+    border-radius: 30px;
+    background: var(--card);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px #0005;
+}
+
+.social::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--social-gradient);
+    transform: translateY(-100%);
+    transition: transform var(--speed);
+    z-index: -1;
+}
+
+.social:hover::before {
+    transform: translateY(0);
+}
+
+.youtube {
+    --social-gradient: linear-gradient(#ff6565, #b90000);
+}
+
+.artstation {
+    --social-gradient: linear-gradient(#42d7ff, #1264b5);
+}
+
+.telegram {
+    --social-gradient: linear-gradient(#59d0ff, #1680b7);
+}
+
+/* Адаптивность */
+
+@media (max-width: 768px) {
+
+    :root {
+        --gap: 15px;
+    }
+
+    header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    main {
+        width: calc(100% - 24px);
+    }
+
+    section {
+        padding: 15px;
+    }
+
+    .glass-card,
+    .filter-card,
+    .light-card {
+        flex: 1 1 100%;
+    }
+}
+
+@media (max-width: 400px) {
+
+    .glass-form {
+        width: calc(100% - 16px);
+        padding: 15px;
+    }
+
+    .glass-card {
+        padding: 12px;
+    }
+
+    .social {
+        width: 100px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}

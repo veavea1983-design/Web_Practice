@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="600" height="220" viewBox="0 0 600 220">
+
+    <rect width="600" height="220" fill="#eeeeee"/>
+
+    <circle cx="100" cy="100" r="65"
+            fill="#c96e35"/>
+
+    <rect x="230" y="35" width="140" height="130"
+          fill="#476c92"/>
+
+    <polygon points="500,25 575,100 500,175 425,100"
+             fill="#597d65"/>
+
+    <g font-family="Arial" font-size="15"
+       fill="#222222" text-anchor="middle">
+
+        <text x="100" y="200">Моделирование</text>
+        <text x="300" y="200">Текстурирование</text>
+        <text x="500" y="200">Рендеринг</text>
+
+    </g>
+
+</svg>
